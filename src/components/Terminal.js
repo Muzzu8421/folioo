@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { ChevronRight, ChevronDown, FolderOpen, FileCode, Mail, Github, Linkedin, Globe, MapPin } from "lucide-react";
+import { ChevronRight, ChevronDown, FolderOpen, FileCode, Mail, Github, Linkedin, Globe, MapPin, Phone } from "lucide-react";
 
 // Place at: src/components/templates/Terminal.jsx
 
@@ -543,9 +543,9 @@ export default function Terminal({ details }) {
                     <span className="code-line"> </span>
                     <span className="code-line">{cmt("---")}</span>
                     <span className="code-line"> </span>
-                    {personalInfo?.email    && <span className="code-line">{cmt("📧")} {personalInfo.email}</span>}
+                    {personalInfo?.email    && <span className="code-line">{cmt("📧")} <a href={`mailto:${personalInfo.email}`} style={{color:"inherit",textDecoration:"none"}}>{personalInfo.email}</a></span>}
                     {personalInfo?.location && <span className="code-line">{cmt("📍")} {personalInfo.location}</span>}
-                    {personalInfo?.phone    && <span className="code-line">{cmt("📞")} {personalInfo.phone}</span>}
+                    {personalInfo?.phone    && <span className="code-line">{cmt("📞")} <a href={`tel:${personalInfo.phone}`} style={{color:"inherit",textDecoration:"none"}}>{personalInfo.phone}</a></span>}
                   </div>
                 </>
               )}
@@ -707,6 +707,7 @@ export default function Terminal({ details }) {
           <span className="status-item" style={{ marginLeft: "auto" }}>
             {personalInfo?.email && <a href={`mailto:${personalInfo.email}`} className="status-link"><Mail size={11} /><span className="status-label"> {personalInfo.email}</span></a>}
           </span>
+          {personalInfo?.phone    && <a href={`tel:${personalInfo.phone}`}    className="status-link"><Phone size={11} /><span className="status-label"> {personalInfo.phone}</span></a>}
           {personalInfo?.linkedin  && <a href={personalInfo.linkedin}  className="status-link" target="_blank" rel="noreferrer"><Linkedin size={11} /></a>}
           {personalInfo?.github    && <a href={personalInfo.github}    className="status-link" target="_blank" rel="noreferrer"><Github size={11} /></a>}
           {personalInfo?.portfolio && <a href={personalInfo.portfolio} className="status-link" target="_blank" rel="noreferrer"><Globe size={11} /></a>}

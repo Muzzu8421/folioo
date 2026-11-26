@@ -625,9 +625,9 @@ export default function Editorial({ details }) {
 
               {/* quick info cards */}
               <div className="info-cards">
-                {personalInfo?.email    && <div className="info-card"><div className="ic-label">Email</div><div className="ic-value">{personalInfo.email}</div></div>}
+                {personalInfo?.email    && <div className="info-card"><div className="ic-label">Email</div><div className="ic-value"><a href={`mailto:${personalInfo.email}`} style={{color:"inherit",textDecoration:"none"}}>{personalInfo.email}</a></div></div>}
                 {personalInfo?.location && <div className="info-card"><div className="ic-label">Location</div><div className="ic-value">{personalInfo.location}</div></div>}
-                {personalInfo?.phone    && <div className="info-card"><div className="ic-label">Phone</div><div className="ic-value">{personalInfo.phone}</div></div>}
+                {personalInfo?.phone    && <div className="info-card"><div className="ic-label">Phone</div><div className="ic-value"><a href={`tel:${personalInfo.phone}`} style={{color:"inherit",textDecoration:"none"}}>{personalInfo.phone}</a></div></div>}
                 {experience?.[0]        && <div className="info-card"><div className="ic-label">Currently At</div><div className="ic-value">{experience[0].company}</div></div>}
               </div>
             </div>

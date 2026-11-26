@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Github, Linkedin, Globe, Mail, MapPin, ExternalLink, Menu, X, ArrowUpRight, Code, Award, GraduationCap, Briefcase } from "lucide-react";
+import { Github, Linkedin, Globe, Mail, MapPin, ExternalLink, Menu, X, ArrowUpRight, Code, Award, GraduationCap, Briefcase, Phone } from "lucide-react";
 
 export default function Modern({ details }) {
   const [activeSection, setActiveSection] = useState("home");
@@ -335,8 +335,9 @@ export default function Modern({ details }) {
             <div className="bento-box about-grid">
               <div className="about-text">{summary}</div>
               <div className="about-info">
-                {personalInfo?.email && <div className="info-item"><Mail size={18}/> <span className="info-val">{personalInfo.email}</span></div>}
+                {personalInfo?.email \u0026\u0026 <div className="info-item"><Mail size={18}/> <span className="info-val"><a href={`mailto:${personalInfo.email}`} style={{color:"inherit",textDecoration:"none"}}>{personalInfo.email}</a></span></div>}
                 {personalInfo?.location && <div className="info-item"><MapPin size={18}/> <span className="info-val">{personalInfo.location}</span></div>}
+                {personalInfo?.phone && <div className="info-item"><Phone size={18}/> <span className="info-val"><a href={`tel:${personalInfo.phone}`} style={{color:"inherit",textDecoration:"none"}}>{personalInfo.phone}</a></span></div>}
                 {experience?.[0] && <div className="info-item"><Briefcase size={18}/> <span className="info-val">{experience[0].company}</span></div>}
               </div>
             </div>
